@@ -1,0 +1,28 @@
+
+> dsh-openai-bridge@0.1.1 test
+> node --test tests/*.test.mjs
+
+✔ one-shot uses native options, cache-inclusive usage and never creates a session (97.070215ms)
+✔ SSE chunks share an id and finish before DONE in both modes (80.113024ms)
+✔ managed imports initial history, applies preset and extends only the verified prefix (74.463627ms)
+✔ same external id has independent owners and management permissions (90.101958ms)
+✔ idle eviction and fresh Host instance restore the persisted session and receipt (254.200699ms)
+✔ same-session concurrency serializes, independent sessions progress, cancel fences partial history (97.770133ms)
+✔ concurrent idempotent retries submit one native turn (125.844187ms)
+✔ validation, authorization, model capabilities, headers and limits (59.781516ms)
+✔ automatic session ID is returned and an opened session resumes with imported context (49.535148ms)
+✔ capacity applies to handles, closed mappings remain accessible (59.432709ms)
+✔ timeouts cancel the native request and return a request identifier (123.35694ms)
+✔ missing deltas and length finishes map in both modes (59.903801ms)
+✔ key rotation revokes old key while preserving the owner namespace (10.839404ms)
+✔ separate Host processes resume clean history and fence a crash in the middle of a turn (1195.251192ms)
+✔ explicit empty session can adopt a supplied transcript and retain its external ID (63.645031ms)
+✔ rc.5 rejects history extended directly through the native Agent (51.790398ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2866.188087

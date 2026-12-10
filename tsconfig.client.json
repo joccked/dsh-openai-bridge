@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "types": ["react"],
+    "lib": ["ES2024", "DOM", "ESNext.Disposable", "DOM.Iterable"]
+  },
+  "include": ["src/client/**/*"],
+  "exclude": []
+}
