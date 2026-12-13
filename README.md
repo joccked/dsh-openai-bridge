@@ -14,7 +14,7 @@ dsh plugin --profile desktop add github:joccked/dsh-openai-bridge
 2. 从交付目录执行以下命令。CLI 负责把 bundle 加入 web profile。已有 0.1.0 的同一 profile 可直接安装此包覆盖，保留 profile 与插件数据。安装前退出正在运行的 Web profile，安装后重新启动。
 
    ```sh
-   dsh plugin --profile web add ./dsh-openai-bridge-0.1.1.tgz
+   dsh plugin --profile web add ./dsh-openai-bridge-0.1.2.tgz
    dsh web
    ```
 
@@ -61,3 +61,13 @@ npm pack
 
 - 接口、错误、同步和版本差异见 [API 文档](docs/API.md)。
 - 完整源码交付目录另附验证记录及原生 Settings 截图。
+
+## 0.1.2 桌面端历史兼容
+
+新建 Managed 会话时，插件在数据目录下按客户端标识的 SHA-256 创建 workspaces 子目录，并将绝对路径写入原生会话头 cwd。目录用于会话分组，不提供文件系统沙箱。桌面端须与 Bridge 使用同一个 DSH 实例和存储域。桌面端仅查看历史，直接在另一入口续写可能造成 Bridge 历史冲突。
+
+在运行 Bridge 的机器退出对应的 DSH 实例并备份 profile 和会话目录。如果由 desktop profile 运行，在安装包目录执行：
+
+    dsh plugin --profile desktop add ./dsh-openai-bridge-0.1.2.tgz
+
+如果由 web profile 运行，使用上方 web 安装命令。只升级实际提供服务的 profile。重启后在调用端新建对话，发送一条消息后检查桌面历史。旧记录不修改。需要旧消息时，用原客户端密钥通过 GET /v1/sessions 列出外部 ID，再用 GET /v1/sessions/{id}/messages 读取已提交文本。不要把原生 bridge-... ID 当作外部 ID。

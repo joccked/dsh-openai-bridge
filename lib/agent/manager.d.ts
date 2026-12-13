@@ -7,13 +7,14 @@ export declare class Manager {
     private ctx;
     readonly store: Store;
     private options;
+    private workspaceRoot;
     private handles;
     private locks;
     private attached;
     private pending;
     private active;
     private stopping;
-    constructor(ctx: Context, store: Store, options: () => Options);
+    constructor(ctx: Context, store: Store, options: () => Options, workspaceRoot: string);
     get count(): number;
     exclusive<T>(client: string, id: string, task: () => Promise<T>): Promise<T>;
     describe(s: Summary): {

@@ -405,3 +405,18 @@ test('rc.5 rejects history extended directly through the native Agent', async (t
   const { error } = await response.json()
   assert.match(error.message, /native history changed/i)
 })
+
+test('desktop history can resolve managed sessions after release and resume', async (t) => {
+  const h = await fixture(t)
+  await ok(h.chat([u('hello')], managed))
+  const { id, cwd } = h.handles[0].agent.session.header
+  assert.ok(cwd && (await import('node:path')).isAbsolute(cwd))
+  assert.ok((await (await import('node:fs/promises')).stat(cwd)).isDirectory())
+  await ok(h.request('/v1/sessions/s/close', { method: 'POST' }))
+  const stored = (await h.ctx.sessionPersistence.list()).find(s => s.header.id === id)
+  assert.equal(stored.header.cwd, cwd)
+  await ok(h.chat([u('hello'), a('Reply hello'), u('again')], managed))
+  assert.equal(h.handles.at(-1).agent.session.header.cwd, cwd)
+  await ok(h.request('/v1/sessions', { method: 'POST', client: 'bob', body: { session_id: 's' } }))
+  assert.notEqual(h.handles.at(-1).agent.session.header.cwd, cwd)
+})

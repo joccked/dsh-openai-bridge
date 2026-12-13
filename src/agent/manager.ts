@@ -4,6 +4,8 @@ import type {} from '@deepseek-ai/dsh-agent-preset-registry'
 import type {} from '@deepseek-ai/dsh-system-prompt'
 import { type SessionId } from '@deepseek-ai/dsh-session'
 import { brandString } from '@deepseek-ai/dsh-brand'
+import { mkdir } from 'node:fs/promises'
+import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import type { Options } from '../config.js'
 import { Store, digest, type Session, type Summary } from '../storage.js'
@@ -35,6 +37,7 @@ export class Manager {
     private ctx: Context,
     readonly store: Store,
     private options: () => Options,
+    private workspaceRoot: string,
   ) {}
   get count() {
     return this.handles.size
@@ -113,12 +116,15 @@ export class Manager {
         signal,
         agentOptions: { ...route, maxTokens: s.maxTokens },
       }
+      // Desktop history and list controllers require an absolute cwd in the native header.
+      const cwd = join(this.workspaceRoot, digest(s.client))
+      await mkdir(cwd, { recursive: true, mode: 0o700 })
       const h = fresh
         ? await this.ctx.agents.create({
             ...args,
             sessionId: id,
             seed: historySeed(prefix),
-            meta: { agentPreset: s.preset },
+            meta: { cwd, agentPreset: s.preset },
           })
         : await this.ctx.agents.resume({ ...args, resumeSessionId: id })
       this.handles.set(id, h)

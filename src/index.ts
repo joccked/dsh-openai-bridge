@@ -26,7 +26,7 @@ export async function apply(ctx: Context, config: BridgeConfig) {
     )
   const store = new Store(dir)
   const options = () => settings(config)
-  const manager = new Manager(ctx, store, options),
+  const manager = new Manager(ctx, store, options, join(dir, 'workspaces')),
     server = new BridgeServer(ctx, manager, options)
   let failed = false,
     disposed = false
